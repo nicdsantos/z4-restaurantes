@@ -71,6 +71,8 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--in
 .step.active{display:block}
 @keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 .kicker{font-size:14px;color:var(--muted);margin-bottom:14px}
+.qualify{margin:18px 0 0;max-width:460px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:3px solid #a78bfa;font-size:15px;line-height:1.45;color:#e2d9fb}
+.qualify strong{color:#fff;font-weight:700}
 .q{font-size:22px;font-weight:600;margin-bottom:22px;letter-spacing:-.2px}
 .q em{color:var(--violet);font-style:normal}
 input[type=text],input[type=tel],input[type=email]{
@@ -112,6 +114,7 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
   .page{grid-template-columns:1fr}
   .hero{padding:28px 24px;display:grid;grid-template-columns:38% 1fr;align-items:center;gap:18px}
   .logo{width:120px;margin-bottom:14px}
+  .qualify{margin-top:10px;padding:7px 9px;font-size:11px;line-height:1.4;border-radius:8px}
   .photo{max-width:none}
   .who{flex-direction:column;gap:2px;font-size:13px}
   .headline{font-size:clamp(20px,6.4vw,44px)}
@@ -127,7 +130,7 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
   html,body{height:100%;overflow:hidden}
   .page{height:100vh;height:100dvh;min-height:0;overflow:hidden}
   .hero{height:100%;min-height:0;padding:clamp(20px,4.5vh,48px) 56px;gap:2vh}
-  .photo{--pw:min(100%,480px,calc((100vh - 340px) / 1.12));width:var(--pw);max-width:none;margin-top:calc(var(--pw) * .07)}
+  .photo{--pw:min(100%,480px,calc((100vh - 440px) / 1.12));width:var(--pw);max-width:none;margin-top:calc(var(--pw) * .07)}
   .who{width:var(--pw);max-width:none}
   .headline{font-size:clamp(30px,min(5.4vw,7vh),78px)}
   .logo{width:clamp(110px,17vh,170px);margin-bottom:clamp(10px,2vh,22px)}
@@ -162,6 +165,7 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
     <div class="hero-text">
       <div class="logo" role="img" aria-label="Z4 Assessoria"></div>
       <h1 class="headline">Mais pedidos.<br>Mais lucro.</h1>
+      <p class="qualify">Se o seu restaurante fatura <strong>acima de R$ 80 mil por mês</strong>, a Z4 foi feita pra você.</p>
     </div>
   </section>
 
@@ -220,8 +224,7 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
           <p class="kicker">Isso nos ajuda a montar a estratégia certa.</p>
           <h2 class="q">Qual é o faturamento mensal?</h2>
           <div class="opts" data-name="faturamento">
-            <button type="button" class="opt">Até R$ 30 mil</button>
-            <button type="button" class="opt">De R$ 30 mil a R$ 80 mil</button>
+            <button type="button" class="opt">Até R$ 80 mil</button>
             <button type="button" class="opt">De R$ 80 mil a R$ 150 mil</button>
             <button type="button" class="opt">De R$ 150 mil a R$ 300 mil</button>
             <button type="button" class="opt">Acima de R$ 300 mil</button>
