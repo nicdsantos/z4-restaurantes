@@ -129,11 +129,12 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
 @media(min-width:901px){
   html,body{height:100%;overflow:hidden}
   .page{height:100vh;height:100dvh;min-height:0;overflow:hidden}
-  .hero{height:100%;min-height:0;padding:clamp(20px,4.5vh,48px) 56px;gap:2vh}
-  .photo{--pw:min(100%,480px,calc((100vh - 440px) / 1.12));width:var(--pw);max-width:none;margin-top:calc(var(--pw) * .07)}
+  .hero{--s:min(9.4vh,5.8vw);height:100%;min-height:0;padding:clamp(20px,4.5vh,48px) 56px;gap:4vh;justify-content:center}
+  .photo{--pw:min(100%,480px,max(140px,calc((100vh - 250px - 4.3 * var(--s)) / 1.12)));width:var(--pw);max-width:none;margin-top:calc(var(--pw) * .07)}
   .who{width:var(--pw);max-width:none;flex-direction:column;gap:2px}
-  .headline{font-size:clamp(30px,min(5.4vw,7vh),78px)}
-  .logo{width:clamp(110px,17vh,170px);margin-bottom:clamp(10px,2vh,22px)}
+  .headline{font-size:var(--s);max-width:none}
+  .logo{width:calc(var(--s) * 2.7);margin-bottom:calc(var(--s) * .3)}
+  .qualify{margin-top:calc(var(--s) * .28);max-width:calc(var(--s) * 7.3);padding:calc(var(--s) * .19) calc(var(--s) * .22);font-size:calc(var(--s) * .235);border-radius:calc(var(--s) * .16)}
   .panel{height:100vh;height:100dvh;min-height:0;overflow-y:auto}
 }
 
