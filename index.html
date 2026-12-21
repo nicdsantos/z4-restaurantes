@@ -122,6 +122,18 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
   .opts.two{grid-template-columns:1fr}
 }
 
+/* computador: tela fixa, tudo cabe em uma única tela */
+@media(min-width:901px){
+  html,body{height:100%;overflow:hidden}
+  .page{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  .hero{height:100%;min-height:0;padding:clamp(20px,4.5vh,48px) 56px;gap:2vh}
+  .photo{--pw:min(100%,480px,calc((100vh - 340px) / 1.12));width:var(--pw);max-width:none;margin-top:calc(var(--pw) * .07)}
+  .who{width:var(--pw);max-width:none}
+  .headline{font-size:clamp(30px,min(5.4vw,7vh),78px)}
+  .logo{width:clamp(110px,17vh,170px);margin-bottom:clamp(10px,2vh,22px)}
+  .panel{height:100vh;height:100dvh;min-height:0;overflow-y:auto}
+}
+
 /* etapas 2+: mais respiro entre a fachada, a seta, a barra e a pergunta */
 .other{display:none;margin-top:12px;animation:in .3s ease both}
 .other.on{display:block}
