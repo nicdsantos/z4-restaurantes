@@ -168,23 +168,23 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
 
         <div class="step active" data-key="restaurante">
           <p class="kicker">Que prazer te receber!</p>
-          <h2 class="q">Qual é o nome do seu restaurante?*</h2>
+          <h2 class="q">Qual é o nome do seu restaurante?</h2>
           <input type="text" name="restaurante" placeholder="Digite o nome do restaurante" autocomplete="organization">
           <div class="hint"></div>
-          <button type="button" class="cta next">PROSSEGUIR</button>
+          <button type="submit" class="cta next">PROSSEGUIR</button>
         </div>
 
         <div class="step" data-key="nome">
           <p class="kicker">Ótimo! Agora queremos conhecer você.</p>
-          <h2 class="q">Como devemos te chamar?*</h2>
+          <h2 class="q">Como devemos te chamar?</h2>
           <input type="text" name="nome" placeholder="Digite seu nome" autocomplete="name">
           <div class="hint"></div>
-          <button type="button" class="cta next">PROSSEGUIR</button>
+          <button type="submit" class="cta next">PROSSEGUIR</button>
         </div>
 
         <div class="step" data-key="segmento">
           <p class="kicker">Para entender o seu negócio.</p>
-          <h2 class="q">Qual é o segmento do restaurante?*</h2>
+          <h2 class="q">Qual é o segmento do restaurante?</h2>
           <div class="opts two" data-name="segmento">
             <button type="button" class="opt">Restaurante à la carte</button>
             <button type="button" class="opt">Self-service / Buffet</button>
@@ -201,12 +201,12 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
             <input type="text" name="segmento_outro" placeholder="Qual é o segmento do seu restaurante?" maxlength="60">
           </div>
           <div class="hint"></div>
-          <button type="button" class="cta next" id="otherNext" style="display:none">PROSSEGUIR</button>
+          <button type="submit" class="cta next" id="otherNext" style="display:none">PROSSEGUIR</button>
         </div>
 
         <div class="step" data-key="faturamento">
           <p class="kicker">Isso nos ajuda a montar a estratégia certa.</p>
-          <h2 class="q">Qual é o faturamento mensal?*</h2>
+          <h2 class="q">Qual é o faturamento mensal?</h2>
           <div class="opts" data-name="faturamento">
             <button type="button" class="opt">Até R$ 30 mil</button>
             <button type="button" class="opt">De R$ 30 mil a R$ 80 mil</button>
@@ -219,15 +219,15 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
 
         <div class="step" data-key="telefone">
           <p class="kicker">Quase lá!</p>
-          <h2 class="q">Qual é o seu telefone com WhatsApp?*</h2>
+          <h2 class="q">Qual é o seu telefone com WhatsApp?</h2>
           <input type="tel" name="telefone" placeholder="(11) 99999-9999" inputmode="tel" autocomplete="tel" maxlength="15">
           <div class="hint"></div>
-          <button type="button" class="cta next">PROSSEGUIR</button>
+          <button type="submit" class="cta next">PROSSEGUIR</button>
         </div>
 
         <div class="step" data-key="email">
           <p class="kicker">Última pergunta.</p>
-          <h2 class="q">Qual é o seu melhor e-mail?*</h2>
+          <h2 class="q">Qual é o seu melhor e-mail?</h2>
           <input type="email" name="email" placeholder="voce@restaurante.com.br" autocomplete="email">
           <div class="hint"></div>
           <button type="submit" class="cta" id="send">ENVIAR</button>
@@ -281,7 +281,6 @@ function validate(step){
 }
 function next(){ if(validate(steps[i])) show(i+1); }
 
-document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',next));
 back.addEventListener('click',()=>show(i-1));
 
 document.querySelectorAll('.opts').forEach(g=>{
@@ -312,7 +311,12 @@ tel.addEventListener('input',()=>{
 
 document.getElementById('form').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!validate(steps[i])) return;
+  if(i<5){
+    if(steps[i].dataset.key==='segmento' && !document.getElementById('other').classList.contains('on')) return;
+    if(validate(steps[i])) show(i+1);
+    return;
+  }
+  if(i!==5 || !validate(steps[i])) return;
   const btn=document.getElementById('send'); btn.disabled=true; btn.textContent='ENVIANDO...';
   const q=new URLSearchParams(location.search);
   const origem=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>q.get(k)).filter(Boolean).join(' / ');
@@ -324,10 +328,9 @@ document.getElementById('form').addEventListener('submit',async e=>{
   show(total);
 });
 
-// Enter avança
-document.getElementById('form').addEventListener('keydown',e=>{
-  if(e.key==='Enter' && e.target.tagName==='INPUT' && i<5){e.preventDefault();next()}
-});
+document.querySelectorAll('.step input').forEach(inp=>inp.addEventListener('input',()=>{
+  inp.classList.remove('err'); inp.closest('.step').querySelector('.hint').textContent='';
+}));
 show(0);
 </script>
 </body>
