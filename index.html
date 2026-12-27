@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07011a">
-<title>Z4 Assessoria | Marketing para restaurantes</title>
+<title>Cadastro | Z4 Assessoria, marketing para restaurantes</title>
+<meta name="description" content="Faça seu cadastro na Z4 Assessoria, marketing para restaurantes que faturam acima de R$ 80 mil por mês.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://restaurantes.z4assessoria.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Z4 Assessoria">
+<meta property="og:title" content="Mais pedidos. Mais lucro. | Z4 Assessoria">
+<meta property="og:description" content="Faça seu cadastro na Z4 Assessoria, marketing para restaurantes que faturam acima de R$ 80 mil por mês.">
+<meta property="og:url" content="https://restaurantes.z4assessoria.com.br/">
+<meta property="og:image" content="https://restaurantes.z4assessoria.com.br/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mais pedidos. Mais lucro. | Z4 Assessoria">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -246,14 +261,14 @@ input.err{border-color:#d92d4b;box-shadow:0 0 0 4px rgba(217,45,75,.1)}
           <p class="kicker">Última pergunta.</p>
           <h2 class="q">Qual é o seu melhor e-mail?</h2>
           <input type="email" name="email" placeholder="voce@restaurante.com.br" autocomplete="email">
-          <div class="hint"></div>
+          <div class="hint" role="alert"></div>
           <button type="submit" class="cta" id="send">ENVIAR</button>
         </div>
 
         <div class="step done" data-key="fim">
           <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
           <h2>Recebemos seus dados!</h2>
-          <p>Em breve um especialista da Z4 entrará em contato pelo WhatsApp para apresentar o plano ideal para o seu restaurante.</p>
+          <p id="fimTexto">Em breve um especialista da Z4 entrará em contato pelo WhatsApp para apresentar o plano ideal para o seu restaurante.</p>
         </div>
       </form>
     </div>
@@ -394,7 +409,7 @@ function validate(step){
 }
 function next(){ if(validate(steps[i])) show(i+1); }
 
-back.addEventListener('click',()=>show(i-1));
+back.addEventListener('click',()=>{ if(!document.getElementById('send').disabled) show(i-1); });
 
 document.querySelectorAll('.opts').forEach(g=>{
   g.addEventListener('click',e=>{
@@ -435,9 +450,18 @@ document.getElementById('form').addEventListener('submit',async e=>{
   const origem=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>q.get(k)).filter(Boolean).join(' / ');
   const payload={...data,origem,pagina:location.href,enviadoEm:new Date().toISOString()};
   try{
-    if(WEBHOOK_URL) await fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-    else console.log('Lead (configure WEBHOOK_URL para enviar):',payload);
-  }catch(err){console.error(err)}
+    // só confirma quando a planilha responde "ok"
+    const limite=new AbortController(), relogio=setTimeout(()=>limite.abort(),25000);
+    const r=await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:limite.signal});
+    const resposta=(await r.text()).trim(); clearTimeout(relogio);
+    if(!r.ok || resposta!=='ok') throw new Error('resposta inesperada');
+  }catch(err){
+    console.error('Envio do cadastro:',err);
+    btn.disabled=false; btn.textContent='TENTAR DE NOVO';
+    steps[i].querySelector('.hint').textContent='Não foi possível confirmar o envio. Verifique sua internet e tente de novo. Suas respostas continuam aqui.';
+    return;
+  }
+  if(data.faturamento==='Até R$ 80 mil') document.getElementById('fimTexto').textContent='Hoje a Z4 trabalha com restaurantes que faturam acima de R$ 80 mil por mês. Seu cadastro ficou registrado e, quando o seu restaurante chegar a esse momento, será um prazer conversar com você.';
   show(total);
 });
 
